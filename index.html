@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#15110E" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="SurveyFlow — Créez des sondages élégants en 2 minutes. Partagez un lien, suivez les réponses en temps réel, exportez vers Excel et Google Sheets." />
+  <title>SurveyFlow — Sondages élégants en 2 minutes</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/assets/icon-192.png" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/landing.css" />
+</head>
+<body class="landing">
+
+  <!-- Navigation top -->
+  <header class="ld-nav">
+    <a href="/" class="ld-nav__brand">
+      <span class="ld-nav__logo">
+        <i data-lucide="plane" aria-hidden="true"></i>
+      </span>
+      <span class="ld-nav__name">SurveyFlow</span>
+    </a>
+    <nav class="ld-nav__links" aria-label="Navigation principale">
+      <a href="/explore.html" class="ld-nav__link">Explorer</a>
+      <a href="#features" class="ld-nav__link">Fonctionnalités</a>
+      <a href="#how" class="ld-nav__link">Comment ça marche</a>
+      <a href="/my.html" class="ld-nav__link">Mes sondages</a>
+    </nav>
+    <a href="/create.html" class="btn btn--primary ld-nav__cta">
+      <i data-lucide="sparkles" aria-hidden="true"></i>
+      <span>Créer</span>
+    </a>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="ld-hero">
+      <div class="ld-hero__inner">
+        <span class="ld-hero__badge">
+          <i data-lucide="plane" aria-hidden="true"></i>
+          Sondages aviation &amp; passagers
+        </span>
+        <h1 class="ld-hero__title">
+          Créez des sondages
+          <span class="ld-hero__title-accent">élégants</span>
+          en 2 minutes
+        </h1>
+        <p class="ld-hero__desc">
+          Un outil mobile-first pour concevoir, partager via un simple lien
+          et suivre vos réponses en temps réel. Sans compte, sans friction —
+          juste du clair, du chaud, du simple.
+        </p>
+        <div class="ld-hero__actions">
+          <a href="/create.html" class="btn btn--primary ld-hero__primary">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            Créer un sondage
+          </a>
+          <a href="/explore.html" class="btn btn--secondary ld-hero__secondary">
+            <i data-lucide="telescope" aria-hidden="true"></i>
+            Explorer les sondages
+          </a>
+        </div>
+
+        <ul class="ld-hero__metrics" aria-label="Chiffres clés">
+          <li>
+            <span class="ld-hero__metric-value" id="metricSurveys">—</span>
+            <span class="ld-hero__metric-label">Sondages publiés</span>
+          </li>
+          <li>
+            <span class="ld-hero__metric-value" id="metricResponses">—</span>
+            <span class="ld-hero__metric-label">Réponses collectées</span>
+          </li>
+          <li>
+            <span class="ld-hero__metric-value">2 min</span>
+            <span class="ld-hero__metric-label">Temps de création</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Floating preview card -->
+      <aside class="ld-hero__preview" aria-hidden="true">
+        <div class="ld-preview">
+          <div class="ld-preview__dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="ld-preview__label">Q3 — Note globale du vol</div>
+          <div class="ld-preview__rating">
+            <span class="ld-preview__star active">★</span>
+            <span class="ld-preview__star active">★</span>
+            <span class="ld-preview__star active">★</span>
+            <span class="ld-preview__star active">★</span>
+            <span class="ld-preview__star">★</span>
+          </div>
+          <div class="ld-preview__progress">
+            <span style="width:60%"></span>
+          </div>
+          <div class="ld-preview__footer">3 / 5 · Survey EAMAC</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Sondages récents -->
+    <section class="ld-section ld-section--soft" id="recent">
+      <div class="ld-section__head">
+        <div>
+          <span class="ld-section__eyebrow">Publics</span>
+          <h2 class="ld-section__title">Sondages récents</h2>
+        </div>
+        <a href="/explore.html" class="ld-section__action">
+          Voir tous
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div id="recentList" class="ld-cards">
+        <div class="ld-cards__placeholder">Chargement…</div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="ld-section" id="features">
+      <div class="ld-section__head ld-section__head--centered">
+        <span class="ld-section__eyebrow">Fonctionnalités</span>
+        <h2 class="ld-section__title">Tout ce qu'il faut, rien de superflu</h2>
+        <p class="ld-section__desc">
+          Une expérience taillée pour les équipes aviation et les professionnels
+          pressés. Mobile-first, hors-ligne, exportable partout.
+        </p>
+      </div>
+
+      <div class="ld-features">
+        <article class="ld-feature">
+          <span class="ld-feature__icon"><i data-lucide="wand-2"></i></span>
+          <h3 class="ld-feature__title">Builder visuel</h3>
+          <p>7 types de questions, drag &amp; drop, aperçu en direct, thèmes chauds.</p>
+        </article>
+        <article class="ld-feature">
+          <span class="ld-feature__icon"><i data-lucide="link"></i></span>
+          <h3 class="ld-feature__title">Lien court partageable</h3>
+          <p>Un simple <code>/s/xxxx</code> pour inviter. QR code intégré.</p>
+        </article>
+        <article class="ld-feature">
+          <span class="ld-feature__icon"><i data-lucide="activity"></i></span>
+          <h3 class="ld-feature__title">Stats riches en direct</h3>
+          <p>Diagrammes en bâtons, en croissant, tendances 7j, taux de complétion.</p>
+        </article>
+        <article class="ld-feature">
+          <span class="ld-feature__icon"><i data-lucide="file-spreadsheet"></i></span>
+          <h3 class="ld-feature__title">Exports illimités</h3>
+          <p>CSV, Excel 3 onglets, et formule IMPORTDATA pour Google Sheets.</p>
+        </article>
+        <article class="ld-feature">
+          <span class="ld-feature__icon"><i data-lucide="smartphone"></i></span>
+          <h3 class="ld-feature__title">PWA installable</h3>
+          <p>Ajout à l'écran d'accueil, fonctionne hors-ligne grâce au service worker.</p>
+        </article>
+        <article class="ld-feature">
+          <span class="ld-feature__icon"><i data-lucide="shield-check"></i></span>
+          <h3 class="ld-feature__title">Identité auteur</h3>
+          <p>Chaque sondage est signé. Modifiable uniquement par son créateur.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="ld-section ld-section--soft" id="how">
+      <div class="ld-section__head ld-section__head--centered">
+        <span class="ld-section__eyebrow">Comment ça marche</span>
+        <h2 class="ld-section__title">3 étapes, pas une de plus</h2>
+      </div>
+
+      <ol class="ld-steps">
+        <li class="ld-step">
+          <span class="ld-step__num">01</span>
+          <h3 class="ld-step__title">Construisez</h3>
+          <p>Ajoutez vos questions (texte, choix, note, échelle). Pas de code.</p>
+        </li>
+        <li class="ld-step">
+          <span class="ld-step__num">02</span>
+          <h3 class="ld-step__title">Partagez</h3>
+          <p>Copiez le lien court ou scannez le QR code. Partageable sur WhatsApp,
+             email, SMS.</p>
+        </li>
+        <li class="ld-step">
+          <span class="ld-step__num">03</span>
+          <h3 class="ld-step__title">Analysez</h3>
+          <p>Visualisez les résultats en temps réel, exportez en 1 clic.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="ld-cta">
+      <div class="ld-cta__inner">
+        <h2 class="ld-cta__title">Prêt à lancer votre premier sondage ?</h2>
+        <p class="ld-cta__desc">Aucune inscription — commencez maintenant.</p>
+        <div class="ld-cta__actions">
+          <a href="/create.html" class="btn btn--primary ld-cta__primary">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            Créer un sondage
+          </a>
+          <a href="/explore.html" class="btn btn--secondary">
+            Explorer d'abord
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ld-foot">
+    <div class="ld-foot__inner">
+      <span>© 2026 SurveyFlow</span>
+      <span>·</span>
+      <a href="/explore.html">Explorer</a>
+      <span>·</span>
+      <a href="/create.html">Créer</a>
+      <span>·</span>
+      <a href="/my.html">Mes sondages</a>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/storage.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/landing.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

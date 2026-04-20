@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#15110E" media="(prefers-color-scheme: dark)" />
+  <title>Nouveau sondage — SurveyFlow</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/assets/icon-192.png" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/survey-builder.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="page-header">
+      <a href="/index.html" class="page-header__back" aria-label="Retour à l'accueil">
+        <i data-lucide="arrow-left"></i>
+      </a>
+      <h1 class="page-header__title" id="pageTitle">Nouveau sondage</h1>
+      <span class="page-header__action" id="autosaveBadge" style="color:var(--text-tertiary);">
+        <span class="autosave autosave--saved">
+          <i data-lucide="check"></i>
+          <span id="autosaveLabel">Sauvegardé</span>
+        </span>
+      </span>
+    </header>
+
+    <main class="builder">
+
+      <!-- STEP 1 — Parameters -->
+      <section class="builder__section">
+        <div class="builder__section-head">
+          <div class="builder__step-num">1</div>
+          <div class="builder__step-title">Paramètres</div>
+        </div>
+        <div class="builder__step-caption">Donnez un titre et un ton à votre sondage.</div>
+
+        <div class="card">
+          <div class="field">
+            <label class="field__label" for="surveyTitle">Titre du sondage <span class="required">*</span></label>
+            <input type="text" id="surveyTitle" class="input" placeholder="Ex. Satisfaction des passagers vol AF123" maxlength="120" />
+            <div class="field__error hidden" id="errTitle"></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="authorName">Auteur du sondage <span class="required">*</span></label>
+            <input type="text" id="authorName" class="input" placeholder="Votre nom ou votre organisation" maxlength="60" autocomplete="name" />
+            <div class="field__help">Appara�tra sur la page publique et dans les exports.</div>
+            <div class="field__error hidden" id="errAuthor"></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="authorEmail">Email (optionnel)</label>
+            <input type="email" id="authorEmail" class="input" placeholder="contact@exemple.com" maxlength="120" autocomplete="email" />
+            <div class="field__help">Non partag� avec les r�pondants.</div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="surveyDesc">Description (optionnel)</label>
+            <textarea id="surveyDesc" class="textarea" placeholder="Un court message pour présenter le contexte du sondage." maxlength="400"></textarea>
+          </div>
+          <div class="field">
+            <label class="field__label">Thème couleur</label>
+            <div class="swatches" id="themeSwatches" role="radiogroup" aria-label="Thème couleur">
+              <button type="button" class="swatch swatch--indigo active" data-theme="indigo" aria-label="Indigo"></button>
+              <button type="button" class="swatch swatch--rose" data-theme="rose" aria-label="Rose"></button>
+              <button type="button" class="swatch swatch--emerald" data-theme="emerald" aria-label="Émeraude"></button>
+              <button type="button" class="swatch swatch--amber" data-theme="amber" aria-label="Ambre"></button>
+              <button type="button" class="swatch swatch--sky" data-theme="sky" aria-label="Ciel"></button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="surveyClosing">Message de fin</label>
+            <textarea id="surveyClosing" class="textarea" placeholder="Message affiché après la soumission."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2 — Questions -->
+      <section class="builder__section">
+        <div class="builder__section-head">
+          <div class="builder__step-num">2</div>
+          <div class="builder__step-title">Questions</div>
+        </div>
+        <div class="builder__step-caption">Ajoutez, réorganisez, duplicuez ou supprimez des questions.</div>
+
+        <div id="questionsList"></div>
+
+        <button type="button" class="add-question" id="addQuestionBtn">
+          <i data-lucide="plus-circle"></i>
+          Ajouter une question
+        </button>
+
+        <div class="field__error hidden mt-4" id="errQuestions"></div>
+      </section>
+
+      <!-- STEP 3 — Publish -->
+      <section class="builder__section">
+        <div class="builder__section-head">
+          <div class="builder__step-num">3</div>
+          <div class="builder__step-title">Publication</div>
+        </div>
+
+        <div class="publish-card">
+          <h3 class="display-3">Prêt à recueillir des avis ?</h3>
+          <p>Votre sondage sera partageable via un lien unique.</p>
+          <button type="button" class="btn btn--primary btn--block" id="publishBtn">
+            <i data-lucide="rocket"></i>
+            Publier le sondage
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/storage.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/builder.js"></script>
+</body>
+</html>

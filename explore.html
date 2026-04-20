@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#15110E" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Parcourez tous les sondages publics et explorez leurs résultats en temps réel." />
+  <title>Explorer — SurveyFlow</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/assets/icon-192.png" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/landing.css" />
+  <link rel="stylesheet" href="/css/explore.css" />
+  <link rel="stylesheet" href="/css/stats-modal.css" />
+</head>
+<body class="landing">
+
+  <header class="ld-nav">
+    <a href="/" class="ld-nav__brand">
+      <span class="ld-nav__logo"><i data-lucide="plane"></i></span>
+      <span class="ld-nav__name">SurveyFlow</span>
+    </a>
+    <nav class="ld-nav__links">
+      <a href="/" class="ld-nav__link">Accueil</a>
+      <a href="/explore.html" class="ld-nav__link" aria-current="page">Explorer</a>
+      <a href="/my.html" class="ld-nav__link">Mes sondages</a>
+    </nav>
+    <a href="/create.html" class="btn btn--primary ld-nav__cta">
+      <i data-lucide="sparkles"></i>
+      <span>Créer</span>
+    </a>
+  </header>
+
+  <main class="ex">
+    <section class="ex-head">
+      <span class="ld-section__eyebrow">Galerie publique</span>
+      <h1 class="ex-head__title">Explorer les sondages</h1>
+      <p class="ex-head__desc">
+        Cliquez sur un sondage pour visualiser ses statistiques en temps réel,
+        avec diagrammes en bâtons, en croissant et exports en un clic.
+      </p>
+
+      <div class="ex-toolbar">
+        <label class="ex-search">
+          <i data-lucide="search"></i>
+          <input id="searchInput" type="search" placeholder="Rechercher un sondage, un auteur…" autocomplete="off" />
+        </label>
+
+        <div class="ex-filters" role="group" aria-label="Filtrer par thème">
+          <button class="ex-chip is-active" data-theme="">Tous</button>
+          <button class="ex-chip" data-theme="indigo">Ink</button>
+          <button class="ex-chip" data-theme="rose">Terre</button>
+          <button class="ex-chip" data-theme="emerald">Olive</button>
+          <button class="ex-chip" data-theme="amber">Doré</button>
+          <button class="ex-chip" data-theme="sky">Ardoise</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ex-grid-wrap">
+      <div id="exGrid" class="ld-cards ex-grid" aria-live="polite">
+        <div class="ld-cards__placeholder">Chargement…</div>
+      </div>
+      <div id="exPagination" class="ex-pagination"></div>
+    </section>
+  </main>
+
+  <footer class="ld-foot">
+    <div class="ld-foot__inner">
+      <span>© 2026 SurveyFlow</span>
+      <span>·</span>
+      <a href="/create.html">Créer</a>
+      <span>·</span>
+      <a href="/my.html">Mes sondages</a>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/stats-modal.js"></script>
+  <script src="/js/explore.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

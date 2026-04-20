@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#15110E" media="(prefers-color-scheme: dark)" />
+  <title>Dashboard — SurveyFlow</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/assets/icon-192.png" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="page-header">
+      <a href="/index.html" class="page-header__back" aria-label="Retour">
+        <i data-lucide="arrow-left"></i>
+      </a>
+      <h1 class="page-header__title">Mes réponses</h1>
+      <button type="button" class="page-header__action" id="exportMenuBtn" aria-label="Options d'export">
+        <i data-lucide="download"></i>
+        <span>Export</span>
+      </button>
+    </header>
+
+    <!-- Error -->
+    <div id="errorState" class="sf-error-state hidden" style="padding:var(--space-12) var(--space-5);text-align:center;">
+      <i data-lucide="search-x" style="width:56px;height:56px;color:var(--text-tertiary);"></i>
+      <h2 class="heading-1 mt-4">Sondage introuvable</h2>
+      <a href="/" class="btn btn--primary mt-6">Retour à l'accueil</a>
+    </div>
+
+    <main class="dash hidden" id="dashMain">
+
+      <section class="dash__header">
+        <h2 class="dash__title" id="dashTitle">—</h2>
+        <div class="dash__meta">
+          <span id="dashCreated"></span>
+          <span class="badge badge--success badge--dot" id="dashStatus">Actif</span>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <div class="stat-grid" id="statGrid"></div>
+
+      <!-- Share row -->
+      <div class="share-row">
+        <button class="btn btn--secondary" id="btnShare"><i data-lucide="share-2"></i> Partager</button>
+        <button class="btn btn--secondary" id="btnCopy"><i data-lucide="link"></i> Lien</button>
+        <button class="btn btn--secondary" id="btnQR"><i data-lucide="qr-code"></i> QR</button>
+      </div>
+
+      <div class="section-head">
+        <h2>Résultats par question</h2>
+      </div>
+
+      <div id="resultsList"></div>
+
+      <div class="section-head">
+        <h2>Exporter</h2>
+      </div>
+      <div class="export-grid">
+        <button class="export-btn" id="exportCSV"><i data-lucide="file-text"></i> CSV</button>
+        <button class="export-btn" id="exportXLSX"><i data-lucide="file-spreadsheet"></i> Excel</button>
+        <button class="export-btn" id="exportGS"><i data-lucide="cloud"></i> Google Sheets</button>
+      </div>
+
+      <div class="empty-state card hidden" id="noResponses">
+        <div class="empty-state__icon"><i data-lucide="inbox"></i></div>
+        <div class="empty-state__title">Aucune réponse pour l'instant</div>
+        <div class="empty-state__text">Partagez votre lien pour commencer à collecter des réponses.</div>
+      </div>
+    </main>
+
+    <!-- Bottom nav -->
+    <nav class="bottom-nav" role="navigation" aria-label="Navigation principale">
+      <a href="/index.html" class="nav-item" aria-label="Accueil">
+        <i data-lucide="home"></i>
+        <span>Accueil</span>
+      </a>
+      <a href="/create.html" class="nav-item nav-item--cta" aria-label="Créer">
+        <i data-lucide="plus"></i>
+        <span>Créer</span>
+      </a>
+      <button type="button" class="nav-item active" aria-label="Dashboard" aria-current="page">
+        <i data-lucide="bar-chart-3"></i>
+        <span>Dashboard</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/storage.js"></script>
+  <script src="/js/export.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

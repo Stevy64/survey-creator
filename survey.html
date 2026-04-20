@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#15110E" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Répondez à ce sondage" />
+  <title>Sondage — SurveyFlow</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/assets/icon-192.png" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/survey-form.css" />
+</head>
+<body>
+  <div class="survey-app" id="surveyApp" data-theme="indigo">
+
+    <!-- Loader -->
+    <div id="loader" class="sf-loader">
+      <div class="spinner"></div>
+      <p class="body-sm text-muted">Chargement…</p>
+    </div>
+
+    <!-- Error state -->
+    <div id="errorState" class="sf-error-state hidden">
+      <i data-lucide="search-x"></i>
+      <h2 class="heading-1">Sondage introuvable</h2>
+      <p class="text-muted mt-2">Le lien semble invalide ou le sondage n’existe plus.</p>
+      <a href="/" class="btn btn--primary mt-6">Retour à l’accueil</a>
+    </div>
+
+    <!-- Closed state -->
+    <div id="closedState" class="sf-error-state hidden">
+      <i data-lucide="lock"></i>
+      <h2 class="heading-1">Ce sondage est fermé</h2>
+      <p class="text-muted mt-2">Il n’accepte plus de nouvelles réponses.</p>
+      <a href="/" class="btn btn--primary mt-6">Accueil</a>
+    </div>
+
+    <!-- Form content -->
+    <div id="formContent" class="hidden">
+      <!-- Progress -->
+      <div class="sf-progress">
+        <div class="sf-progress__bar">
+          <div class="sf-progress__fill" id="progressFill" style="width:0%"></div>
+        </div>
+        <div class="sf-progress__meta">
+          <span id="progressLabel">Question 1 / —</span>
+          <span id="progressPct">0 %</span>
+        </div>
+      </div>
+
+      <!-- Intro -->
+      <section class="sf-intro" id="intro">
+        <div class="sf-author" id="sAuthor" hidden>
+          <span class="sf-author__avatar" id="sAuthorAvatar" aria-hidden="true"></span>
+          <span class="sf-author__text">
+            Sondage par <strong id="sAuthorName"></strong>
+          </span>
+        </div>
+        <h1 class="sf-intro__title" id="sTitle"></h1>
+        <p class="sf-intro__desc" id="sDesc"></p>
+      </section>
+
+      <!-- Slides -->
+      <div class="sf-slides" id="slides"></div>
+
+      <!-- Nav -->
+      <div class="sf-nav" id="formNav">
+        <button type="button" class="btn btn--secondary" id="prevBtn" aria-label="Question précédente">
+          <i data-lucide="arrow-left"></i> Précédent
+        </button>
+        <button type="button" class="btn btn--primary" id="nextBtn" aria-label="Question suivante">
+          Suivant <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thank you -->
+    <div id="thanks" class="sf-thanks hidden">
+      <div class="sf-thanks__check"><i data-lucide="check"></i></div>
+      <h2 class="sf-thanks__title">Merci pour votre réponse !</h2>
+      <p class="sf-thanks__msg" id="thanksMsg"></p>
+      <a href="/" class="btn btn--secondary mt-4">
+        <i data-lucide="sparkles"></i>
+        Créer mon propre sondage
+      </a>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/storage.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/survey.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

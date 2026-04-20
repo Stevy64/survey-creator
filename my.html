@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#15110E" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Gérez vos sondages créés sur cet appareil." />
+  <title>Mes sondages — SurveyFlow</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/assets/icon-192.png" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+
+  <!-- ==========================================
+       NETLIFY FORMS — Static placeholders
+       Must exist in HTML at build time so Netlify
+       can detect them. Surveys POST to /
+       with form-name=survey-responses.
+       ========================================== -->
+  <div hidden aria-hidden="true">
+    <form name="survey-responses" data-netlify="true" netlify-honeypot="bot-field" method="POST">
+      <input type="hidden" name="form-name" value="survey-responses" />
+      <input type="text" name="bot-field" />
+      <input type="text" name="survey_id" />
+      <input type="text" name="survey_title" />
+      <input type="text" name="author_name" />
+      <input type="text" name="submitted_at" />
+      <input type="text" name="respondent_id" />
+      <textarea name="answers_json"></textarea>
+      <textarea name="answers_readable"></textarea>
+    </form>
+  </div>
+
+  <!-- ==========================================
+       APP
+       ========================================== -->
+  <div class="app">
+    <header class="page-header">
+      <a href="/" class="page-header__action" aria-label="Retour à l'accueil">
+        <i data-lucide="arrow-left"></i>
+      </a>
+      <h1 class="page-header__title" style="text-align:center;">
+        <span class="text-brand" style="font-family:var(--font-display);font-size:22px;font-weight:400;">Mes sondages</span>
+      </h1>
+      <a href="/create.html" class="page-header__action" aria-label="Créer un sondage">
+        <i data-lucide="plus"></i>
+        <span>Créer</span>
+      </a>
+    </header>
+
+    <main class="container" style="padding-top:var(--space-4);">
+
+      <!-- Hero -->
+      <section class="card card--hero" style="text-align:left;">
+        <div class="flex items-center gap-3" style="margin-bottom:var(--space-3);">
+          <div style="width:40px;height:40px;background:var(--brand-500);color:var(--brand-contrast);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;">
+            <i data-lucide="plane"></i>
+          </div>
+          <span class="badge badge--brand">Sondages aviation</span>
+        </div>
+        <h2 class="display-3" style="margin-bottom:var(--space-2);">Créez des sondages en 2 minutes</h2>
+        <p class="body-sm text-muted" style="margin-bottom:var(--space-5);">
+          Concevez, partagez via un simple lien et suivez les réponses en temps réel.
+        </p>
+        <a href="/create.html" class="btn btn--primary btn--block">
+          <i data-lucide="sparkles"></i>
+          Nouveau sondage
+        </a>
+      </section>
+
+      <!-- Profile chip (identity of the creator) -->
+      <div id="profileChip"></div>
+
+      <!-- Surveys list -->
+      <div class="divider-label">Mes sondages</div>
+      <div id="surveysList" aria-live="polite"></div>
+
+    </main>
+
+    <!-- FAB -->
+    <a href="/create.html" class="fab" aria-label="Créer un sondage" title="Créer">
+      <i data-lucide="plus"></i>
+    </a>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav" role="navigation" aria-label="Navigation principale">
+      <a href="/" class="nav-item" aria-label="Accueil">
+        <i data-lucide="home"></i>
+        <span>Accueil</span>
+      </a>
+      <a href="/create.html" class="nav-item nav-item--cta" aria-label="Créer un sondage">
+        <i data-lucide="plus"></i>
+        <span>Créer</span>
+      </a>
+      <a href="/explore.html" class="nav-item" aria-label="Explorer les sondages publics">
+        <i data-lucide="telescope"></i>
+        <span>Explorer</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/storage.js"></script>
+  <script src="/js/export.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
