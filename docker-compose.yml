@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    image: surveyflow:latest
+    ports:
+      - "8000:8000"
+    environment:
+      DEBUG: "True"
+      SECRET_KEY: "dev-secret-change-with-env-in-production"
+      ALLOWED_HOSTS: "localhost,127.0.0.1,0.0.0.0,web"
+      FRONTEND_ROOT: "/app"

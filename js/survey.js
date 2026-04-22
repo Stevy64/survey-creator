@@ -377,44 +377,17 @@
       answers: { ...answers },
     };
 
-    // Build readable answers string (for Netlify dashboard)
-    const readable = survey.questions.map((q) => {
-      const v = answers[q.id];
-      const val = Array.isArray(v) ? v.join(' | ') : (v == null ? '' : String(v));
-      return `Q: ${q.label}\nA: ${val}`;
-    }).join('\n\n');
-
-    const form = new URLSearchParams();
-    form.append('form-name', 'survey-responses');
-    form.append('survey_id', survey.id);
-    form.append('survey_title', survey.title || '');
-    form.append('author_name', (survey.author && survey.author.name) || '');
-    form.append('submitted_at', response.submittedAt);
-    form.append('respondent_id', respondentId);
-    form.append('answers_json', JSON.stringify(answers));
-    form.append('answers_readable', readable);
-    form.append('bot-field', '');
-
-    let netlifyOk = false;
-    try {
-      const res = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: form.toString(),
-      });
-      netlifyOk = res.ok;
-    } catch (e) {
-      console.warn('Netlify submit failed', e);
-    }
-
-    // Also POST to the Django backend if the survey has a backend UUID
-    // (i.e. it was published with the API up). Failure is non-blocking.
     const backendId = survey.backendId || (isUUID(survey.id) ? survey.id : null);
     if (backendId && window.SF && window.SF.api) {
       try {
         await window.SF.api.submitResponse(backendId, answers, { respondentKey: respondentId });
       } catch (e) {
-        console.warn('Backend submit failed (kept local):', e);
+        console.error(e);
+        utils.showToast('Impossible d’enregistrer la réponse sur le serveur. Réessayez.', 'error');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i data-lucide="send"></i> Envoyer mes réponses';
+        if (window.lucide) lucide.createIcons();
+        return;
       }
     }
 
@@ -436,9 +409,5 @@
       survey.closingMessage || 'Votre réponse a bien été enregistrée.';
     if (window.lucide) lucide.createIcons();
 
-    if (!netlifyOk) {
-      // Non-blocking: response was saved locally; on Netlify it should succeed
-      console.warn('Submission may not have reached Netlify (dev/local). Response saved locally.');
-    }
   }
 })();

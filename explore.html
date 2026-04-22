@@ -25,12 +25,18 @@
     <nav class="ld-nav__links">
       <a href="/" class="ld-nav__link">Accueil</a>
       <a href="/explore.html" class="ld-nav__link" aria-current="page">Explorer</a>
-      <a href="/my.html" class="ld-nav__link">Mes sondages</a>
+      <a href="/my.html" class="ld-nav__link">Mon espace</a>
     </nav>
-    <a href="/create.html" class="btn btn--primary ld-nav__cta">
-      <i data-lucide="sparkles"></i>
-      <span>Créer</span>
-    </a>
+    <div class="ld-nav__tail">
+      <div class="ld-nav__icons" aria-label="Raccourcis">
+        <a href="/" aria-label="Accueil"><i data-lucide="home"></i></a>
+        <a href="/my.html" aria-label="Mon espace"><i data-lucide="layout-dashboard"></i></a>
+      </div>
+      <a href="/create.html" class="btn btn--primary ld-nav__cta">
+        <i data-lucide="sparkles"></i>
+        <span>Créer</span>
+      </a>
+    </div>
   </header>
 
   <main class="ex">
@@ -79,6 +85,7 @@
 
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <script src="/js/utils.js"></script>
+  <script src="/js/site-config.js"></script>
   <script src="/js/api.js"></script>
   <script src="/js/stats-modal.js"></script>
   <script src="/js/explore.js"></script>

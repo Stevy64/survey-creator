@@ -1,235 +1,117 @@
 # SurveyFlow
 
-PWA mobile-first pour créer, partager et analyser des sondages.
-Frontend **HTML/CSS/Vanilla JS** (déployable Netlify) + backend **Django REST**
-pour la persistance publique, les statistiques riches et les exports.
+Application **Django** qui sert d’un seul bloc le site (HTML, CSS, JS) et l’API REST sous **`/api/`**. En production, vous clonez **tout le dépôt** : la racine doit contenir `index.html` **et** le dossier `backend/`.
 
-## Stack
+---
 
-### Frontend
-- **HTML5 + CSS3 + Vanilla JS** (ES2022, aucun framework)
-- **Chart.js** (CDN) pour les graphiques
-- **Lucide Icons** (CDN)
-- **PWA** : manifest + service worker (cache offline)
-- **localStorage** pour les sondages créés localement (offline fallback)
+## Avant de déployer
 
-### Backend
-- **Django 5 + Django REST Framework** pour l'API persistante
-- **SQLite** (dev) / **PostgreSQL** (prod)
-- **openpyxl** pour l'export Excel 3-onglets
-- **django-cors-headers** pour l'accès depuis Netlify
-- **whitenoise + gunicorn** pour le déploiement
+| Variable | Obligatoire | Rôle |
+|----------|-------------|------|
+| `SECRET_KEY` | Oui | Chaîne longue et aléatoire |
+| `DEBUG` | Oui | `False` en production |
+| `ALLOWED_HOSTS` | Oui | Nom de domaine du site (sans `https://`, plusieurs valeurs séparées par des virgules) |
+| `FRONTEND_ROOT` | Souvent non | Chemin absolu vers la racine du clone (là où se trouve `index.html`). Par défaut : dossier **parent** de `backend/`. |
+| `CSRF_TRUSTED_ORIGINS` | Si HTTPS | Ex. `https://sondages.example.com` |
+| `DATABASE_URL` | Optionnel | PostgreSQL ; sans cela, SQLite dans `backend/` |
+| `CORS_ALLOWED_ORIGINS` | Rare | Uniquement si le front est sur un **autre** domaine que l’API |
 
-## Structure
+Fichier d’exemple : [`backend/.env.example`](backend/.env.example).
 
-```
-.
-├── index.html          Landing page (accueil)
-├── explore.html        Galerie publique + modale de stats
-├── my.html             Mes sondages (créés sur cet appareil)
-├── create.html         Builder de sondage
-├── survey.html         Formulaire public (respondent)
-├── dashboard.html      Tableau de bord des réponses (créateur)
-├── manifest.json       PWA manifest
-├── sw.js               Service Worker (cache)
-├── netlify.toml        Config Netlify (redirects, headers)
-├── css/                Feuilles de style
-│   ├── base.css
-│   ├── components.css
-│   ├── survey-builder.css
-│   ├── survey-form.css
-│   ├── dashboard.css
-│   ├── landing.css     Landing page
-│   ├── explore.css     Galerie publique
-│   └── stats-modal.css Modale de stats
-├── js/                 Modules JS
-│   ├── app.js          Logique "Mes sondages"
-│   ├── builder.js      Constructeur de sondage (+ sync API)
-│   ├── survey.js       Soumission publique (+ POST API)
-│   ├── dashboard.js    Dashboard + charts
-│   ├── storage.js      CRUD localStorage
-│   ├── export.js       CSV / XLSX / Google Sheets (local)
-│   ├── utils.js        Helpers (UUID, toast, QR, modale, share…)
-│   ├── api.js          Client REST vers Django
-│   ├── landing.js      Chargement landing (metrics, recents)
-│   ├── explore.js      Galerie publique + pagination
-│   └── stats-modal.js  Modale riche (bâtons, croissants, exports)
-├── backend/            Projet Django (API REST)
-│   ├── manage.py
-│   ├── requirements.txt
-│   ├── README.md
-│   ├── backend/        Settings + urls racine
-│   └── surveys/        App principale (modèles, views, stats, exports)
-└── assets/
-    ├── icon-192.png
-    └── icon-512.png
-```
-
-## URLs courtes (Netlify redirects)
-
-- `/s/:id` → `survey.html?id=:id` (formulaire public)
-- `/d/:id` → `dashboard.html?id=:id` (tableau de bord)
-- `/explore` → `explore.html` (galerie publique)
-- `/my` → `my.html` (mes sondages locaux)
-
-## Backend Django (nouveau)
-
-Le frontend fonctionne en autonome (localStorage + Netlify Forms), mais un
-backend Django ajoute la **persistance partagée** : galerie publique de
-tous les sondages, **modale de statistiques riches** (bâtons, croissants,
-tendances, taux de complétion), **exports CSV / Excel / Google Sheets**
-depuis n'importe quel navigateur.
-
-### Démarrage en 3 commandes
+Sur chaque serveur, après configuration du `.env` :
 
 ```bash
 cd backend
-python -m venv .venv && .venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py collectstatic --noinput
+```
+
+Créez un compte admin si besoin : `python manage.py createsuperuser`.
+
+---
+
+## Déploiement sur PythonAnywhere
+
+Résumé :
+
+1. Cloner le dépôt sous votre compte (ex. `~/Form_Creator`).
+2. Créer un environnement virtuel Python **3.12** (ou la version supportée par le projet), activer le venv, puis `pip install -r Form_Creator/backend/requirements.txt`.
+3. Créer `Form_Creator/backend/.env` avec `DEBUG=False`, `SECRET_KEY`, `ALLOWED_HOSTS=votrecompte.pythonanywhere.com` (et `FRONTEND_ROOT` si l’arborescence n’est pas celle par défaut).
+4. Lancer `migrate`, `collectstatic`, éventuellement `createsuperuser` depuis le dossier `backend/`.
+5. **Web** : application manuelle, indiquer le chemin du venv, remplacer le fichier WSGI par le script du dépôt en pointant **`PROJECT_HOME`** vers le dossier qui contient `manage.py`, puis **Reload**.
+
+Guide pas à pas (chemins, WSGI, dépannage) : **[`backend/PYTHONANYWHERE.md`](backend/PYTHONANYWHERE.md)**.
+
+Contrôles : `https://…/` (accueil), `https://…/api/health/`, `https://…/admin/`.
+
+---
+
+## Déploiement sur un VPS (Linux)
+
+Principe : **Gunicorn** exécute Django ; **Nginx** (ou Caddy) fait le HTTPS et reverse-proxy vers Gunicorn.
+
+1. **Système** : installer `git`, Python 3.12+, éventuellement PostgreSQL.
+2. **Clone** : placer le dépôt (ex. `/var/www/surveyflow`), même arborescence que sur PythonAnywhere (racine avec `index.html` + `backend/`).
+3. **Venv** : dans `backend/`, créer le venv, `pip install -r requirements.txt`, copier `.env` depuis `.env.example` et renseigner les variables.
+4. **Django** : `migrate`, `collectstatic --noinput`, `createsuperuser` si besoin.
+5. **Gunicorn** (exemple de commande, à adapter aux chemins réels) :
+
+   ```bash
+   cd /var/www/surveyflow/backend
+   /var/www/surveyflow/backend/.venv/bin/gunicorn backend.wsgi:application --bind 127.0.0.1:8001 --workers 3
+   ```
+
+   En production, lancez cette commande via **systemd** ou un superviseur pour redémarrage automatique.
+
+6. **Nginx** : `server_name` votre domaine ; `location /` en `proxy_pass` vers `http://127.0.0.1:8001` ; en-têtes `Host`, `X-Forwarded-For`, `X-Forwarded-Proto` ; certificat **Let’s Encrypt** (certbot).
+
+7. **Sécurité** : `DEBUG=False`, pare-feu ouvert sur 80/443 uniquement, pas d’exposition directe de Gunicorn sur Internet si Nginx est devant.
+
+Référence API et détails backend : **[`backend/README.md`](backend/README.md)**.
+
+---
+
+## Docker (démarrage rapide)
+
+À la racine du dépôt :
+
+```bash
+make up
+```
+
+Puis **http://localhost:8000/**. Logs : `make logs`. Arrêt : `make down`.
+
+Sans volume dédié, la base SQLite vit **dans** l’image. Pour la conserver, montez un volume sur le fichier SQLite ou utilisez PostgreSQL via `DATABASE_URL`.
+
+---
+
+## Développement local
+
+```bash
+cd backend
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
 ```
 
-L'API tourne sur `http://127.0.0.1:8000/api/`. Voir
-[`backend/README.md`](backend/README.md) pour la liste complète des
-endpoints, le payload des POSTs, le format de réponse du endpoint
-`/stats/` et les instructions de déploiement (Render, Railway, Fly).
+Ouvrir **http://127.0.0.1:8000/**. L’API est sur le même hôte : **`/api/`** (aucune retouche de `site-config.js` nécessaire si tout est sur la même origine).
 
-### Connecter le frontend
+---
 
-Le client JS (`js/api.js`) détecte automatiquement l'API locale en
-développement. En production, ajoutez dans votre page HTML une balise
-meta **avant** les scripts :
+## Liens utiles dans le dépôt
 
-```html
-<meta name="sf-api-base" content="https://votre-backend.onrender.com/api" />
-```
+| Fichier | Contenu |
+|---------|---------|
+| [`backend/README.md`](backend/README.md) | Endpoints API, exemples de payloads |
+| [`backend/PYTHONANYWHERE.md`](backend/PYTHONANYWHERE.md) | Déploiement PythonAnywhere détaillé |
+| [`Makefile`](Makefile) | Cibles Docker (`build`, `up`, `logs`, …) |
 
-ou définissez `window.SF_CONFIG = { apiBase: '...' };` avant le chargement
-des scripts. Si l'API est indisponible, l'app continue de fonctionner en
-mode local (localStorage + Netlify Forms).
+Partage public des sondages : **`/survey.html?id=…`** · tableau de bord local des réponses : **`/dashboard.html?id=…`** · espace personnel (brouillons, exports serveur) : **`/my.html`**.
 
-## Modale de statistiques (nouveauté)
-
-Cliquez sur n'importe quel sondage dans `/explore` pour ouvrir une modale
-riche :
-
-- **4 KPIs** : réponses totales, taux de complétion, moyenne, tendance 7j
-- **Sparkline** des soumissions sur 30 jours
-- **Par question** :
-  - `SINGLE` / `SELECT` → bâtons + anneau
-  - `MULTIPLE` → bâtons + anneau + total des sélections
-  - `SCALE` → distribution + moyenne + médiane
-  - `RATING` → distribution étoiles + moyenne visuelle
-  - `TEXT` / `TEXTAREA` → échantillons + métriques de longueur
-- **Barre d'export** : CSV, Excel (3 onglets), Google Sheets (formule
-  IMPORTDATA), ouvrir le sondage public
-
-## Déploiement
-
-### Frontend (Netlify)
-Drag & drop du dossier racine, ou push sur un repo Git connecté.
-Aucun build. Les redirects de `netlify.toml` gèrent les URLs courtes.
-
-### Backend (Render / Railway / Fly.io)
-Point le service web Python vers le dossier `backend/`. Build :
-`pip install -r requirements.txt && python manage.py migrate &&
-python manage.py collectstatic --noinput`. Start :
-`gunicorn backend.wsgi --bind 0.0.0.0:$PORT`. Définir les variables
-d'environnement (`SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS`,
-`CORS_ALLOWED_ORIGINS`, `DATABASE_URL`).
-
-## Identité de l'auteur
-
-Chaque utilisateur dispose d'un **profil local** (nom + email optionnel)
-stocké dans le localStorage et associé à un `authorId` stable (UUID).
-Le profil pré-remplit automatiquement chaque nouveau sondage.
-
-- **Nom** : visible sur la carte du sondage, en haut du formulaire public,
-  dans le dashboard et dans les exports (CSV / XLSX).
-- **Email** : jamais partagé avec les répondants, inclus uniquement dans
-  les exports locaux.
-
-L'auteur (id + nom) voyage également dans l'URL partagée (hash encodé),
-donc n'importe quel répondant voit à qui le sondage appartient.
-
-## Palette de couleurs
-
-Identité visuelle **Blanc · Warm ink · Accents beige chauds** — sobre,
-épurée, pensée pour limiter la charge cognitive. Le fond est **blanc
-pur** ; les tonalités chaudes (vanille, sable, terre) réchauffent
-l'ensemble via bordures, hovers et accents subtils. Le CTA et le texte
-utilisent un **ink chaud** (et non un noir froid) pour cohérence.
-
-| Rôle | Couleur | HEX |
-|------|---------|-----|
-| Warm ink (CTA, texte) | Encre chaude | `#1A1411` |
-| Surface carte / fond | Blanc pur | `#FFFFFF` |
-| Surface muted (hover) | Wash beige chaud | `#F7F0E1` |
-| Vanille (bordure subtile) | Vanille chaude | `#F0E7D4` |
-| Beige (bordure strong) | Beige chaud | `#DDD0B4` |
-| Terre chaude (accent) | Brun chaud | `#7A6644` |
-| Doré sable (accent) | Honey | `#C9A661` |
-| Texte secondaire | Brun profond | `#4D4238` |
-| Texte tertiaire | Tan chaud | `#8A7F6E` |
-
-### Typographie
-- **Plus Jakarta Sans** — poids **300 / 400 / 500** (aucun 700/800).
-  Les titres utilisent weight 500 (medium) plutôt que bold pour donner
-  une impression de légèreté.
-- **Instrument Serif** — affichages display (home, intro sondage,
-  remerciements, dashboard).
-- Tailles réduites et `line-height` généreux (1.6) pour aérer la lecture.
-
-5 thèmes de sondage publics, tous chauds et discrets : **warm ink /
-terre chaude / olive doux / doré sable / ardoise tiède**.
-
-## Netlify Forms
-
-Un seul formulaire générique `survey-responses` est pré-déclaré dans
-`index.html` (caché) afin que Netlify le détecte au déploiement.
-Chaque soumission envoie les champs :
-
-- `survey_id`, `survey_title`, `author_name`
-- `submitted_at`, `respondent_id`
-- `answers_json` (JSON brut)
-- `answers_readable` (version lisible, idéale pour e-mails de notification)
-
-Consultez les réponses dans **Netlify → Forms → survey-responses**.
-
-## Partage
-
-Quand l'utilisateur partage un sondage, l'URL publique encode la définition
-complète du sondage dans le *hash* (`#d=<base64>`). Cela permet au formulaire
-de fonctionner sans backend même si le répondant n'a jamais ouvert l'app.
-Le hash reste local au navigateur (non transmis au serveur).
-
-## Compatibilité
-
-- iOS Safari 15+
-- Android Chrome 90+
-- Desktop Chrome / Firefox / Safari modernes
-- Mode sombre automatique via `prefers-color-scheme`
-- Respecte `prefers-reduced-motion`
-
-## Développement local
-
-Aucun build, aucune installation. Ouvrez `index.html` derrière un serveur
-HTTP local (nécessaire pour le service worker et les soumissions) :
-
-```powershell
-# Python 3
-python -m http.server 8080
-
-# Node
-npx serve .
-```
-
-Puis ouvrez http://localhost:8080
-
-> ⚠️ Les soumissions Netlify Forms ne fonctionnent qu'une fois déployées
-> (le POST vers `/` est intercepté par Netlify). En local, les réponses
-> sont quand-même sauvegardées en localStorage pour visualiser le dashboard.
+---
 
 ## Licence
 

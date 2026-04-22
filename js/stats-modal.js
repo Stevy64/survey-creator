@@ -281,9 +281,11 @@
     `;
   }
 
-  function renderExportBar(surveyId) {
+  function renderExportBar(surveyId, shortId) {
     const csv = SF.api.exportUrl(surveyId, 'csv');
     const xlsx = SF.api.exportUrl(surveyId, 'xlsx');
+    const publicKey = encodeURIComponent(shortId || surveyId);
+    const surveyHref = `/survey.html?id=${publicKey}`;
     return `
       <footer class="sm-export">
         <div class="sm-export__label">Exporter les réponses</div>
@@ -297,7 +299,7 @@
           <button class="btn btn--secondary sm-export__btn" data-sheets="${surveyId}">
             <i data-lucide="sheet"></i><span>Google Sheets</span>
           </button>
-          <a class="btn btn--primary sm-export__btn" href="/s/${esc(surveyId)}" target="_blank" rel="noopener">
+          <a class="btn btn--primary sm-export__btn" href="${surveyHref}" target="_blank" rel="noopener">
             <i data-lucide="external-link"></i><span>Ouvrir le sondage</span>
           </a>
         </div>
@@ -343,7 +345,7 @@
       <div class="sm-questions">
         ${stats.questions.map((q, i) => renderQuestionCard(q, i)).join('')}
       </div>
-      ${renderExportBar(stats.survey_id)}
+      ${renderExportBar(stats.survey_id, stats.short_id)}
     `;
 
     if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();

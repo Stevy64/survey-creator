@@ -30,7 +30,7 @@ L'admin Django sur `http://127.0.0.1:8000/admin/`.
 | `GET` | `/api/surveys/<uuid>/` | Détail complet |
 | `PATCH` | `/api/surveys/<uuid>/` | Mise à jour partielle |
 | `DELETE` | `/api/surveys/<uuid>/` | Supprimer |
-| `GET` | `/api/surveys/by-short/<short_id>/` | Récup par short id (lien public `/s/<short>`) |
+| `GET` | `/api/surveys/by-short/<short_id>/` | Récup par short id (lien public `survey.html?id=<short>`) |
 | `GET` | `/api/surveys/<uuid>/responses/` | Liste des réponses |
 | `POST` | `/api/surveys/<uuid>/responses/` | Soumettre une réponse |
 | `GET` | `/api/surveys/<uuid>/stats/` | Stats agrégées (pour la modale) |
@@ -83,18 +83,31 @@ Variables d'env (dans `.env`) :
 - `DEBUG` — `True` pour dev
 - `SECRET_KEY` — long random string en prod
 - `ALLOWED_HOSTS` — liste CSV
-- `CORS_ALLOWED_ORIGINS` — origines frontend autorisées
+- `FRONTEND_ROOT` — chemin absolu vers la racine du site (`index.html`, `css/`, …). Par défaut : **parent** du dossier `backend/` dans le clone.
+- `CORS_ALLOWED_ORIGINS` — optionnel (même site = souvent inutile)
 - `DATABASE_URL` — optionnel, Postgres URL (SQLite par défaut)
 
-## Déploiement
+## Déploiement (un seul service)
+
+L’app **`frontend`** sert les fichiers HTML/CSS/JS depuis `FRONTEND_ROOT`.
+Déployez le **dépôt complet** (pas seulement le dossier `backend/` isolé),
+sauf si vous fixez `FRONTEND_ROOT` vers un chemin absolu contenant déjà
+les fichiers statiques.
+
+### PythonAnywhere
+
+**[PYTHONANYWHERE.md](PYTHONANYWHERE.md)** — WSGI :
+**[deploy/pythonanywhere_wsgi.py](deploy/pythonanywhere_wsgi.py)**.
 
 ### Render / Railway / Fly.io
-1. Push ce dossier `backend/` comme root d'un service web Python.
-2. Build command : `pip install -r requirements.txt && python manage.py migrate && python manage.py collectstatic --noinput`
-3. Start command : `gunicorn backend.wsgi --bind 0.0.0.0:$PORT`
-4. Définir les variables d'env (`SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS`, `DATABASE_URL`, `CORS_ALLOWED_ORIGINS`).
 
-### Connexion depuis le frontend Netlify
-Dans le frontend, ouvrez `js/api.js` et modifiez la constante
-`API_BASE` ou créez un fichier `window.SF_CONFIG = { apiBase: '…' }`
-inséré avant les scripts de page.
+1. Racine du service = dossier **`backend/`** du clone **ou** monorepo avec
+   `FRONTEND_ROOT` pointant vers la racine des pages.
+2. Build : `pip install -r requirements.txt && python manage.py migrate && python manage.py collectstatic --noinput`
+3. Start : `gunicorn backend.wsgi --bind 0.0.0.0:$PORT`
+4. `SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS`, etc.
+
+### Frontend sur un autre domaine (optionnel)
+
+Si l’HTML est servi ailleurs que Django, définissez **`js/site-config.js`**
+ou la meta **`sf-api-base`** vers l’URL absolue de `/api`.

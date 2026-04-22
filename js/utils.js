@@ -383,19 +383,25 @@
     }
   }
 
+  /**
+   * URL publique du sondage — toujours `survey.html?id=…` pour que le lien
+   * fonctionne sur tout hébergeur (fichiers statiques ou Django).
+   */
   function getSurveyPublicUrl(surveyOrId) {
     const base = window.location.origin;
-    if (typeof surveyOrId === 'string') return `${base}/s/${surveyOrId}`;
+    const surveyUrl = (id, hash) => {
+      const q = `${base}/survey.html?id=${encodeURIComponent(id)}`;
+      return hash ? `${q}#${hash}` : q;
+    };
+    if (typeof surveyOrId === 'string') return surveyUrl(surveyOrId);
     const s = surveyOrId;
-    // When backend is in the loop, prefer short_id returned by API — the
-    // public survey page will resolve the full survey server-side.
-    if (s.shortId && s.shortId !== s.id) return `${base}/s/${s.shortId}`;
+    if (s.shortId && s.shortId !== s.id) return surveyUrl(s.shortId);
     const encoded = encodeSurveyForUrl(s);
-    return `${base}/s/${s.id}#d=${encoded}`;
+    return surveyUrl(s.id, `d=${encoded}`);
   }
   function getDashboardUrl(surveyId) {
     const base = window.location.origin;
-    return `${base}/d/${surveyId}`;
+    return `${base}/dashboard.html?id=${encodeURIComponent(surveyId)}`;
   }
 
   /* ---------- Export ---------- */

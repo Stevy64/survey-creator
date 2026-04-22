@@ -5,19 +5,41 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5" />
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#15110E" media="(prefers-color-scheme: dark)" />
-  <title>Dashboard — SurveyFlow</title>
+  <meta name="description" content="Résultats et exports de votre sondage SurveyFlow." />
+  <title>Résultats — SurveyFlow</title>
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/assets/icon-192.png" />
   <link rel="stylesheet" href="/css/base.css" />
   <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/landing.css" />
   <link rel="stylesheet" href="/css/dashboard.css" />
 </head>
 <body>
+  <header class="ld-nav">
+    <a href="/" class="ld-nav__brand">
+      <span class="ld-nav__logo"><i data-lucide="plane"></i></span>
+      <span class="ld-nav__name">SurveyFlow</span>
+    </a>
+    <nav class="ld-nav__links" aria-label="Navigation principale">
+      <a href="/" class="ld-nav__link">Accueil</a>
+      <a href="/explore.html" class="ld-nav__link">Explorer</a>
+      <a href="/my.html" class="ld-nav__link">Mon espace</a>
+    </nav>
+    <div class="ld-nav__tail">
+      <div class="ld-nav__icons" aria-label="Raccourcis">
+        <a href="/" aria-label="Accueil"><i data-lucide="home"></i></a>
+        <a href="/my.html" aria-label="Mon espace"><i data-lucide="layout-dashboard"></i></a>
+      </div>
+      <a href="/create.html" class="btn btn--primary ld-nav__cta">
+        <i data-lucide="sparkles"></i>
+        <span>Créer</span>
+      </a>
+    </div>
+  </header>
+
   <div class="app">
     <header class="page-header">
-      <a href="/index.html" class="page-header__back" aria-label="Retour">
-        <i data-lucide="arrow-left"></i>
-      </a>
+      <span class="page-header__back" aria-hidden="true" style="width:40px;height:40px;flex-shrink:0;visibility:hidden;"></span>
       <h1 class="page-header__title">Mes réponses</h1>
       <button type="button" class="page-header__action" id="exportMenuBtn" aria-label="Options d'export">
         <i data-lucide="download"></i>
@@ -74,20 +96,23 @@
       </div>
     </main>
 
-    <!-- Bottom nav -->
     <nav class="bottom-nav" role="navigation" aria-label="Navigation principale">
-      <a href="/index.html" class="nav-item" aria-label="Accueil">
+      <a href="/" class="nav-item" aria-label="Accueil">
         <i data-lucide="home"></i>
         <span>Accueil</span>
       </a>
-      <a href="/create.html" class="nav-item nav-item--cta" aria-label="Créer">
+      <a href="/create.html" class="nav-item nav-item--cta" aria-label="Créer un sondage">
         <i data-lucide="plus"></i>
         <span>Créer</span>
       </a>
-      <button type="button" class="nav-item active" aria-label="Dashboard" aria-current="page">
+      <a href="/dashboard.html" class="nav-item active" id="bottomNavResults" aria-current="page" aria-label="Résultats du sondage courant">
         <i data-lucide="bar-chart-3"></i>
-        <span>Dashboard</span>
-      </button>
+        <span>Résultats</span>
+      </a>
+      <a href="/explore.html" class="nav-item" aria-label="Explorer les sondages publics">
+        <i data-lucide="telescope"></i>
+        <span>Explorer</span>
+      </a>
     </nav>
   </div>
 
@@ -97,5 +122,10 @@
   <script src="/js/storage.js"></script>
   <script src="/js/export.js"></script>
   <script src="/js/dashboard.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
+  </script>
 </body>
 </html>

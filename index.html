@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
@@ -27,12 +27,18 @@
       <a href="/explore.html" class="ld-nav__link">Explorer</a>
       <a href="#features" class="ld-nav__link">Fonctionnalités</a>
       <a href="#how" class="ld-nav__link">Comment ça marche</a>
-      <a href="/my.html" class="ld-nav__link">Mes sondages</a>
+      <a href="/my.html" class="ld-nav__link">Mon espace</a>
     </nav>
-    <a href="/create.html" class="btn btn--primary ld-nav__cta">
-      <i data-lucide="sparkles" aria-hidden="true"></i>
-      <span>Créer</span>
-    </a>
+    <div class="ld-nav__tail">
+      <div class="ld-nav__icons" aria-label="Raccourcis">
+        <a href="/explore.html" aria-label="Explorer les sondages publics"><i data-lucide="telescope"></i></a>
+        <a href="/my.html" aria-label="Mon espace personnel"><i data-lucide="layout-dashboard"></i></a>
+      </div>
+      <a href="/create.html" class="btn btn--primary ld-nav__cta">
+        <i data-lucide="sparkles" aria-hidden="true"></i>
+        <span>Créer</span>
+      </a>
+    </div>
   </header>
 
   <main>
@@ -42,7 +48,7 @@
       <div class="ld-hero__inner">
         <span class="ld-hero__badge">
           <i data-lucide="plane" aria-hidden="true"></i>
-          Sondages aviation &amp; passagers
+          Sondages EAMAC Students
         </span>
         <h1 class="ld-hero__title">
           Créez des sondages
@@ -141,7 +147,7 @@
         <article class="ld-feature">
           <span class="ld-feature__icon"><i data-lucide="link"></i></span>
           <h3 class="ld-feature__title">Lien court partageable</h3>
-          <p>Un simple <code>/s/xxxx</code> pour inviter. QR code intégré.</p>
+          <p>Lien du type <code>survey.html?id=…</code> (fonctionne partout). QR code intégré.</p>
         </article>
         <article class="ld-feature">
           <span class="ld-feature__icon"><i data-lucide="activity"></i></span>
@@ -219,13 +225,14 @@
       <span>·</span>
       <a href="/create.html">Créer</a>
       <span>·</span>
-      <a href="/my.html">Mes sondages</a>
+      <a href="/my.html">Mon espace</a>
     </div>
   </footer>
 
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <script src="/js/utils.js"></script>
   <script src="/js/storage.js"></script>
+  <script src="/js/site-config.js"></script>
   <script src="/js/api.js"></script>
   <script src="/js/landing.js"></script>
   <script>

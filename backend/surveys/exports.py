@@ -84,8 +84,8 @@ def build_xlsx_response(survey):
     s['B6'] = len(questions)
     s['A7'] = 'Réponses'
     s['B7'] = len(responses)
-    s['A8'] = 'Lien public'
-    s['B8'] = f'/s/{survey.short_id}'
+    s['A8'] = 'Lien public (à ouvrir sur votre site)'
+    s['B8'] = f'/survey.html?id={survey.short_id}'
 
     for row in range(1, 9):
         s[f'A{row}'].font = meta_font

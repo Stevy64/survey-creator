@@ -11,14 +11,34 @@
     renderProfileChip();
     renderList();
 
-    const navMy = document.getElementById('navMy');
-    if (navMy) {
-      navMy.addEventListener('click', (e) => {
-        e.preventDefault();
-        document.querySelector('.divider-label')?.scrollIntoView({ behavior: 'smooth' });
-      });
-    }
+    document.getElementById('copyWorkspaceUrl')?.addEventListener('click', async () => {
+      const u = `${window.location.origin}${window.location.pathname}`;
+      await utils.copyToClipboard(u);
+      utils.showToast('Lien copié — enregistrez-le dans vos favoris sur cet appareil.');
+    });
   });
+
+  function serverSurveyId(survey) {
+    if (survey.backendId) return survey.backendId;
+    const id = survey.id;
+    if (typeof id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return id;
+    return null;
+  }
+
+  function exportRowHtml(survey) {
+    const sid = serverSurveyId(survey);
+    if (!sid || !window.SF || !window.SF.api) return '';
+    const root = (window.SF.api.API_BASE || `${window.location.origin}/api`).replace(/\/$/, '');
+    const csv = `${root}/surveys/${sid}/export/csv/`;
+    const xlsx = `${root}/surveys/${sid}/export/xlsx/`;
+    return `
+        <div class="survey-card__exports">
+          <span class="survey-card__exports-label">Exports serveur (analyse &amp; traitement)</span>
+          <a href="${csv}" download target="_blank" rel="noopener">CSV</a>
+          <a href="${xlsx}" download target="_blank" rel="noopener">Excel</a>
+        </div>
+      `;
+  }
 
   function renderProfileChip() {
     const chip = document.getElementById('profileChip');
@@ -127,12 +147,13 @@
             <i data-lucide="share-2"></i> Partager
           </button>
           <button class="btn btn--secondary" data-action="dashboard" data-id="${survey.id}">
-            <i data-lucide="bar-chart-3"></i> Dashboard
+            <i data-lucide="bar-chart-3"></i> Résultats
           </button>
           <button class="btn btn--ghost" data-action="more" data-id="${survey.id}" aria-label="Plus d'options">
             <i data-lucide="more-vertical"></i>
           </button>
         </div>
+        ${exportRowHtml(survey)}
       </article>
     `;
   }

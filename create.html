@@ -10,14 +10,35 @@
   <link rel="apple-touch-icon" href="/assets/icon-192.png" />
   <link rel="stylesheet" href="/css/base.css" />
   <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/landing.css" />
   <link rel="stylesheet" href="/css/survey-builder.css" />
 </head>
 <body>
+  <header class="ld-nav">
+    <a href="/" class="ld-nav__brand">
+      <span class="ld-nav__logo"><i data-lucide="plane"></i></span>
+      <span class="ld-nav__name">SurveyFlow</span>
+    </a>
+    <nav class="ld-nav__links" aria-label="Navigation principale">
+      <a href="/" class="ld-nav__link">Accueil</a>
+      <a href="/explore.html" class="ld-nav__link">Explorer</a>
+      <a href="/my.html" class="ld-nav__link">Mon espace</a>
+    </nav>
+    <div class="ld-nav__tail">
+      <div class="ld-nav__icons" aria-label="Raccourcis">
+        <a href="/" aria-label="Accueil"><i data-lucide="home"></i></a>
+        <a href="/my.html" aria-label="Mon espace"><i data-lucide="layout-dashboard"></i></a>
+      </div>
+      <a href="/create.html" class="btn btn--primary ld-nav__cta" aria-current="page">
+        <i data-lucide="sparkles"></i>
+        <span>Créer</span>
+      </a>
+    </div>
+  </header>
+
   <div class="app">
     <header class="page-header">
-      <a href="/index.html" class="page-header__back" aria-label="Retour à l'accueil">
-        <i data-lucide="arrow-left"></i>
-      </a>
+      <span class="page-header__back" aria-hidden="true" style="width:40px;height:40px;flex-shrink:0;visibility:hidden;"></span>
       <h1 class="page-header__title" id="pageTitle">Nouveau sondage</h1>
       <span class="page-header__action" id="autosaveBadge" style="color:var(--text-tertiary);">
         <span class="autosave autosave--saved">
@@ -46,13 +67,13 @@
           <div class="field">
             <label class="field__label" for="authorName">Auteur du sondage <span class="required">*</span></label>
             <input type="text" id="authorName" class="input" placeholder="Votre nom ou votre organisation" maxlength="60" autocomplete="name" />
-            <div class="field__help">Appara�tra sur la page publique et dans les exports.</div>
+            <div class="field__help">Apparaît sur la page publique et dans les exports.</div>
             <div class="field__error hidden" id="errAuthor"></div>
           </div>
           <div class="field">
             <label class="field__label" for="authorEmail">Email (optionnel)</label>
             <input type="email" id="authorEmail" class="input" placeholder="contact@exemple.com" maxlength="120" autocomplete="email" />
-            <div class="field__help">Non partag� avec les r�pondants.</div>
+            <div class="field__help">Non partagé avec les répondants.</div>
           </div>
           <div class="field">
             <label class="field__label" for="surveyDesc">Description (optionnel)</label>
@@ -110,12 +131,37 @@
         </div>
       </section>
     </main>
+
+    <nav class="bottom-nav" role="navigation" aria-label="Navigation principale">
+      <a href="/" class="nav-item" aria-label="Accueil">
+        <i data-lucide="home"></i>
+        <span>Accueil</span>
+      </a>
+      <a href="/create.html" class="nav-item nav-item--cta active" aria-current="page" aria-label="Créer un sondage">
+        <i data-lucide="plus"></i>
+        <span>Créer</span>
+      </a>
+      <a href="/my.html" class="nav-item" aria-label="Mon espace">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Espace</span>
+      </a>
+      <a href="/explore.html" class="nav-item" aria-label="Explorer les sondages publics">
+        <i data-lucide="telescope"></i>
+        <span>Explorer</span>
+      </a>
+    </nav>
   </div>
 
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <script src="/js/utils.js"></script>
   <script src="/js/storage.js"></script>
+  <script src="/js/site-config.js"></script>
   <script src="/js/api.js"></script>
   <script src="/js/builder.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
+  </script>
 </body>
 </html>

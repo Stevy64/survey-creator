@@ -11,9 +11,20 @@ import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Répertoire contenant index.html, css/, js/, assets/, manifest.json, sw.js
+# Par défaut : racine du dépôt (dossier parent de ce fichier backend/)
+FRONTEND_ROOT = Path(config('FRONTEND_ROOT', default=str(BASE_DIR.parent))).resolve()
+
 SECRET_KEY = config('SECRET_KEY', default='dev-insecure-key-change-me-in-production')
 DEBUG = config('DEBUG', default=True, cast=bool)
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='*', cast=Csv())
+
+# Derrière le reverse proxy PythonAnywhere (HTTPS) — voir PYTHONANYWHERE.md
+USE_X_FORWARDED_HOST = config('USE_X_FORWARDED_HOST', default=not DEBUG, cast=bool)
+
+# Origines autorisées pour les cookies CSRF (admin Django, formulaires session)
+_csrf_origins = config('CSRF_TRUSTED_ORIGINS', default='', cast=Csv())
+CSRF_TRUSTED_ORIGINS = [o.strip() for o in _csrf_origins if o and o.strip()]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -28,6 +39,7 @@ INSTALLED_APPS = [
     'django_filters',
 
     'surveys',
+    'frontend',
 ]
 
 MIDDLEWARE = [
@@ -82,11 +94,16 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+# Sur certains hébergeurs, ManifestStaticFilesStorage peut poser problème :
+# définir STATICFILES_STORAGE dans .env (voir .env.example).
+STATICFILES_STORAGE = config(
+    'STATICFILES_STORAGE',
+    default='whitenoise.storage.CompressedManifestStaticFilesStorage',
+)
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# --- CORS ---
+# --- CORS (utile si le front est sur un autre domaine que l’API) ---
 CORS_ALLOWED_ORIGINS = config(
     'CORS_ALLOWED_ORIGINS',
     default='http://localhost:5500,http://127.0.0.1:5500,http://localhost:8080,http://127.0.0.1:8080',

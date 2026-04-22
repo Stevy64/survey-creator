@@ -27,6 +27,9 @@
     storage.markSeen(id);
 
     document.getElementById('dashMain').classList.remove('hidden');
+    const bottomResults = document.getElementById('bottomNavResults');
+    if (bottomResults) bottomResults.href = '/dashboard.html?id=' + encodeURIComponent(id);
+
     document.getElementById('dashTitle').textContent = survey.title || 'Sondage';
     const authorName = (survey.author && survey.author.name) ? survey.author.name : 'Anonyme';
     document.getElementById('dashCreated').innerHTML =

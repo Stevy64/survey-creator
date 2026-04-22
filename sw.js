@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'surveyflow-v4-django';
+const CACHE_VERSION = 'surveyflow-v8-mobile-workspace-docker';
 const PRECACHE = [
   '/',
   '/index.html',
@@ -15,6 +15,7 @@ const PRECACHE = [
   '/css/landing.css',
   '/css/explore.css',
   '/css/stats-modal.css',
+  '/css/workspace.css',
   '/js/app.js',
   '/js/builder.js',
   '/js/survey.js',
@@ -22,6 +23,7 @@ const PRECACHE = [
   '/js/storage.js',
   '/js/export.js',
   '/js/utils.js',
+  '/js/site-config.js',
   '/js/api.js',
   '/js/landing.js',
   '/js/explore.js',
@@ -50,7 +52,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Never cache Netlify form submissions or external API calls
+  // Never cache external API calls
   if (url.origin !== self.location.origin) return;
   // Never cache dynamic API endpoints
   if (url.pathname.startsWith('/api/')) return;

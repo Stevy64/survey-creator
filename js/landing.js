@@ -42,7 +42,7 @@
           createdAt: s.createdAt,
         });
       } else {
-        window.location.href = `/s/${s.shortId || s.id}`;
+        window.location.href = `/survey.html?id=${encodeURIComponent(s.shortId || s.id)}`;
       }
     });
     return b;

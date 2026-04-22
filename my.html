@@ -5,45 +5,23 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5" />
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#15110E" media="(prefers-color-scheme: dark)" />
-  <meta name="description" content="Gérez vos sondages créés sur cet appareil." />
-  <title>Mes sondages — SurveyFlow</title>
+  <meta name="description" content="Votre espace personnel : sondages, résultats, exports CSV et Excel pour analyse." />
+  <title>Mon espace — SurveyFlow</title>
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/assets/icon-192.png" />
   <link rel="stylesheet" href="/css/base.css" />
   <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/workspace.css" />
 </head>
 <body>
 
-  <!-- ==========================================
-       NETLIFY FORMS — Static placeholders
-       Must exist in HTML at build time so Netlify
-       can detect them. Surveys POST to /
-       with form-name=survey-responses.
-       ========================================== -->
-  <div hidden aria-hidden="true">
-    <form name="survey-responses" data-netlify="true" netlify-honeypot="bot-field" method="POST">
-      <input type="hidden" name="form-name" value="survey-responses" />
-      <input type="text" name="bot-field" />
-      <input type="text" name="survey_id" />
-      <input type="text" name="survey_title" />
-      <input type="text" name="author_name" />
-      <input type="text" name="submitted_at" />
-      <input type="text" name="respondent_id" />
-      <textarea name="answers_json"></textarea>
-      <textarea name="answers_readable"></textarea>
-    </form>
-  </div>
-
-  <!-- ==========================================
-       APP
-       ========================================== -->
   <div class="app">
     <header class="page-header">
       <a href="/" class="page-header__action" aria-label="Retour à l'accueil">
         <i data-lucide="arrow-left"></i>
       </a>
       <h1 class="page-header__title" style="text-align:center;">
-        <span class="text-brand" style="font-family:var(--font-display);font-size:22px;font-weight:400;">Mes sondages</span>
+        <span class="text-brand" style="font-family:var(--font-display);font-size:clamp(18px,4.5vw,22px);font-weight:400;">Mon espace</span>
       </h1>
       <a href="/create.html" class="page-header__action" aria-label="Créer un sondage">
         <i data-lucide="plus"></i>
@@ -53,22 +31,24 @@
 
     <main class="container" style="padding-top:var(--space-4);">
 
-      <!-- Hero -->
-      <section class="card card--hero" style="text-align:left;">
-        <div class="flex items-center gap-3" style="margin-bottom:var(--space-3);">
-          <div style="width:40px;height:40px;background:var(--brand-500);color:var(--brand-contrast);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;">
-            <i data-lucide="plane"></i>
-          </div>
-          <span class="badge badge--brand">Sondages aviation</span>
-        </div>
-        <h2 class="display-3" style="margin-bottom:var(--space-2);">Créez des sondages en 2 minutes</h2>
-        <p class="body-sm text-muted" style="margin-bottom:var(--space-5);">
-          Concevez, partagez via un simple lien et suivez les réponses en temps réel.
+      <section class="workspace-banner" aria-labelledby="ws-title">
+        <p class="workspace-banner__eyebrow">Espace personnel</p>
+        <h2 class="workspace-banner__title" id="ws-title">Vos sondages, vos exports, vos analyses</h2>
+        <p class="workspace-banner__text">
+          Tout est mémorisé dans ce navigateur (brouillons, réponses locales).
+          Pour retrouver facilement cette page, ajoutez-la à vos favoris ou copiez le lien ci-dessous.
+          Les sondages synchronisés avec le serveur affichent aussi des liens d’export CSV / Excel pour traitement externe.
         </p>
-        <a href="/create.html" class="btn btn--primary btn--block">
-          <i data-lucide="sparkles"></i>
-          Nouveau sondage
-        </a>
+        <div class="workspace-banner__actions">
+          <button type="button" class="btn btn--secondary" id="copyWorkspaceUrl">
+            <i data-lucide="link"></i>
+            Copier le lien de mon espace
+          </button>
+          <a href="/create.html" class="btn btn--primary">
+            <i data-lucide="sparkles"></i>
+            Nouveau sondage
+          </a>
+        </div>
       </section>
 
       <!-- Profile chip (identity of the creator) -->
@@ -95,6 +75,10 @@
         <i data-lucide="plus"></i>
         <span>Créer</span>
       </a>
+      <a href="/my.html" class="nav-item active" aria-current="page" aria-label="Mon espace">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Espace</span>
+      </a>
       <a href="/explore.html" class="nav-item" aria-label="Explorer les sondages publics">
         <i data-lucide="telescope"></i>
         <span>Explorer</span>
@@ -105,6 +89,8 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <script src="/js/utils.js"></script>
   <script src="/js/storage.js"></script>
+  <script src="/js/site-config.js"></script>
+  <script src="/js/api.js"></script>
   <script src="/js/export.js"></script>
   <script src="/js/app.js"></script>
   <script>
